@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="buyMenu.css">
+    <link rel="stylesheet" href="lobbyStyles.css">
+  </head>
+  <body>
+      
+    <div id="lobbyScreen">
+      
+      <div id="menuContainer">
+        <h1 id="gameTitle">CALLOUT</h1>
+        <div id="mainMenu">
+          <input type="text" id="playerUsernameInput" placeholder="Enter Player Name" maxlength="12">
+          <button id="createRoomButton" onclick="showCreateRoom()">CREATE ROOM</button>
+          <button id="joinRoomButton" onclick="showJoinRoom()">JOIN ROOM</button>
+        </div>
+        
+        <div id="joinRoomScreen">
+          <button id="backButton" onclick="showMainMenu()">← BACK</button>
+          <input type="text" id="roomCodeInput" placeholder="ENTER ROOM CODE" maxlength="6">
+          <button id="joinGameButton" onclick="joinRoom()">JOIN</button>
+        </div>
+        
+        <div id="roomLobby">
+          <div id="Top">
+            <h2 id="roomCodeTitle">ROOM CODE:</h2>
+            <div id="roomCodeContainer">
+              <span id="roomCodeDisplay">------</span>
+            </div>
+          </div>
+          
+          <div id="playerContainer">
+            <h3 id="playerTitle">PLAYERS:</h3>
+            <div id="playerList"></div>
+          </div>
+
+          <button id="startButton" onclick="startGame()">START MATCH</button>
+          <button id="leaveRoomButton" onclick="leaveRoom()">LEAVE ROOM</button>
+        </div>
+        
+        <div id="errorMessage"></div>
+      </div>
+    </div>
+
+
+
+    <div id="entirebuyMenu" class= "entireBuyMenu">
+
+      <div class="buyMenuLeft">
+
+        <div class="upper">
+  <div class="weapons">
+    <div class="assaultRifle">
+      <div class="assualtRifleTitleBox">
+        <p class="assualtRifleTitle">AR</p>
+      </div>
+
+      <div class="weapon" data-weapon="SCAR">
+        <div class="weaponImage">
+          <img src="" alt="SCAR">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="shotgun">
+      <div class="assualtRifleTitleBox">
+        <p class="assualtRifleTitle">Shotgun</p>
+      </div>
+
+      <div class="weapon" data-weapon="Sweeper">
+        <div class="weaponImage">
+          <img src="" alt="Sweeper">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+
+      <div class="weapon" data-weapon="Howler">
+        <div class="weaponImage">
+          <img src="" alt="Howler">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="smg">
+      <div class="assualtRifleTitleBox">
+        <p class="assualtRifleTitle">SMG</p>
+      </div>
+
+      <div class="weapon" data-weapon="MiniShark">
+        <div class="weaponImage">
+          <img src="" alt="MiniShark">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+
+      <div class="weapon" data-weapon="Stinger">
+        <div class="weaponImage">
+          <img src="" alt="Stinger">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sniper">
+      <div class="assualtRifleTitleBox">
+        <p class="assualtRifleTitle">Sniper</p>
+      </div>
+
+      <div class="weapon" data-weapon="SPR">
+        <div class="weaponImage">
+          <img src="" alt="SPR">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+
+      <div class="weapon" data-weapon="Huntsman">
+        <div class="weaponImage">
+          <img src="" alt="Hutnsman">
+        </div>
+        <div class="weaponInfo">
+          <div class="weaponName"></div>
+          <div class="weaponPrice"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+         <div class="lower">
+  <!-- ================= LEFT SIDE (STATS + NAME + DESCRIPTION) ================= -->
+  <div class="lowerLeft">
+    <!-- Weapon/Item Name -->
+    <p class="NameofWeapon" id="descTitle">WeaponName</p>
+
+    <!-- DAMAGE -->
+    <div class="StatRow">
+      <p class="Stat">Damage</p>
+      <div class="statBarBackground">
+        <div class="StatProgressBackground" data-stat="damage" style="width: 0%;">
+          <div class="StatProgress"></div>
+        </div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+      </div>
+    </div>
+
+    <!-- FIRE RATE -->
+    <div class="StatRow">
+      <p class="Stat">Fire Rate</p>
+      <div class="statBarBackground">
+        <div class="StatProgressBackground" data-stat="fireRate" style="width: 0%;"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+      </div>
+    </div>
+
+    <!-- MAG SIZE -->
+    <div class="StatRow">
+      <p class="Stat">Max Ammo</p>
+      <div class="statBarBackground">
+        <div class="StatProgressBackground"  data-stat="magSize" style="width: 0%;"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+      </div>
+    </div>
+
+    <!-- RELOAD SPEED -->
+    <div class="StatRow">
+      <p class="Stat">Reload Speed</p>
+      <div class="statBarBackground">
+        <div class="StatProgressBackground"  data-stat="reloadSpeed" style="width: 0%;"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+        <div class="statBarDivision"></div>
+      </div>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <p class="DescriptionofWeapon" id="descText">
+      Description: Hover over a weapon/item to see details.
+    </p>
+  </div>
+
+  
+  <div class="lowerRight">
+    <div class="gifContainer">
+      <img id="weaponGif" src="" alt="Weapon GIF">
+    </div>
+  </div>
+</div>
+
+      </div>
+
+
+      <div class="buyMenuRight">
+        <div class="creditsSection">
+          
+          <p id="playerCurrency" class="creditCount">$1000</p>
+        </div>
+
+        <div class="ItemsRow">
+          
+          <div class="Item" data-weapon="Sight">
+            <img class="ItemImage" src="" >
+            <div class="PriceRow">
+              <div class="weaponPrice"></div>
+            </div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                
+              </div>
+            </div>
+            
+          </div>
+
+          <div class="Item" data-weapon="Tracker">
+            <img class="ItemImage" src="">
+            <div class="PriceRow">
+              <div class="weaponPrice"></div>
+            </div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                
+              </div>
+            </div>
+            
+          </div>
+
+          <div class="Item" data-weapon="Marksman">
+            <img class="ItemImage" src="">
+            <div class="PriceRow">
+              <div class="weaponPrice"></div>
+            </div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="ItemsRow">
+          <div class="Item" data-weapon="Damage">
+            <img class="ItemImage" src="">
+            <div class="PriceRow">
+              <div class="weaponPrice"></div>
+            </div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+              </div>
+            </div>
+          </div>
+          <div class="Item" data-weapon="Speed">
+            <img class="ItemImage" src="">
+            <div class="PriceRow">
+              <div class="weaponPrice"></div>
+            </div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+              </div>
+            </div>
+          </div>
+          <div class="Item" data-weapon="Health">
+            <img class="ItemImage" src="">
+            <div class="PriceRow">
+              <div class="weaponPrice"></div>
+            </div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ItemsRow">
+          <div class="Item" data-weapon="MedKit" >
+            <img class="ItemImage" src="">
+            <div class="PriceRow"><span class="weaponPrice"></span></div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="Item" data-weapon="Shield">
+            <img class="ItemImage" src="">
+            <div class="PriceRow"><div class="weaponPrice"></div></div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="Item" data-weapon="Ammo">
+            <img class="ItemImage" src="">
+            <div class="PriceRow"><div class="weaponPrice"></div></div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+                
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <div class="ItemsRow">
+          <div class="Item" data-weapon="Grenade">
+            <img class="ItemImage" src="">
+            <div class="PriceRow"><div class="weaponPrice"></div></div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="Item" data-weapon="Flare">
+            <img class="ItemImage" src="">
+            <div class="PriceRow"><div class="weaponPrice"></div></div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                <div class="Division"></div>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="Item" data-weapon="RCBOMB" >
+            <img class="ItemImage" src="">
+            <div class="PriceRow"><div class="weaponPrice"></div></div>
+            <div class="BuyProgressBarBackground">
+              <div class="BuyProgressBar" style="width: 0%;"></div>
+              <div class="Divisions">
+                <div class="Division"></div>
+                
+                
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div> 
+
+
+    <div class="ScoreBoardContainer">
+        <div class="Team1PlayerDisplay">
+          <div class="playerContainer">
+            <img class="playerAliveStatus" src="">
+          </div>
+          <div class="playerContainer">
+            <img class="playerAliveStatus" src="">
+          </div>
+          <div class="playerContainer">
+            <img class="playerAliveStatus" src="">
+          </div>
+        </div>
+        <div class="Team1ScoreContainer">
+          <div class="Team1Score"></div>
+          <div class="Team1Score"></div>
+          <div class="Team1Score"></div>
+        </div>
+        <div class="RoundNumberContainter">
+          <div class="RoundNumber"></div>
+        </div>
+        <div class="Team2ScoreContainer">
+          <div class="Team2Score"></div>
+          <div class="Team2Score"></div>
+          <div class="Team2Score"></div>
+        </div>
+        <div class="Team2PlayerDisplay">
+          <div class="playerContainer">
+            <img class="playerAliveStatus" src="">
+          </div>
+          <div class="playerContainer">
+            <img class="playerAliveStatus" src="">
+          </div>
+          <div class="playerContainer">
+            <img class="playerAliveStatus" src="">
+          </div>
+        </div>
+      </div>
+
+   
+    <div id="playerInventoryHUD" class="playerInventoryHUD">
+
+      
+    
+      <div class="mainWeaponDisplay">
+
+        <div class="healthBarInfo">
+          <div class="healthBarBackground">
+            <div class="healthBar"></div>
+          </div>
+          <div class="healthBarNumber"></div>
+        </div>
+        
+        <div class="currentWeaponInfo">
+          <div class="weaponIconContainer">
+            <img id="currentWeaponIcon" src="" alt="No Weapon">
+          </div>
+          <div class="ammoDisplay">
+            <div class="ammoInMag">--</div>
+            <div class="ammoReserve">/ --</div>
+          </div>
+        </div>
+        
+        <div class="weaponInventoryBar">
+          <div class="inventoryWeapon" data-slot="1">
+            <div class="invWeaponIcon">
+              <img src="" alt="">
+            </div>
+            <div class="invWeaponKey">1</div>
+          </div>
+          <div class="inventoryWeapon" data-slot="2">
+            <div class="invWeaponIcon">
+              <img src="" alt="">
+            </div>
+            <div class="invWeaponKey">2</div>
+          </div>
+          <div class="inventoryWeapon" data-slot="3">
+            <div class="invWeaponIcon">
+              <img src="" alt="">
+            </div>
+            <div class="invWeaponKey">3</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="equipmentDisplay">
+        <div class="equipmentItem" data-item="MedKit">
+          <div class="equipKey">Q</div>
+          <div class="equipIcon">
+            <img src="" alt="MedKit">
+            <div class="equipCount">0</div>
+          </div>
+        </div>
+        
+        <div class="equipmentItem" data-item="Shield">
+          <div class="equipKey">E</div>
+          <div class="equipIcon">
+            <img src="" alt="Shield">
+            <div class="equipCount">0</div>
+          </div>
+        </div>
+        
+        <div class="equipmentItem" data-item="Grenade">
+          <div class="equipKey">G</div>
+          <div class="equipIcon">
+            <img src="" alt="Grenade">
+            <div class="equipCount">0</div>
+          </div>
+        </div>
+        
+        <div class="equipmentItem" data-item="Flare">
+          <div class="equipKey">F</div>
+          <div class="equipIcon">
+            <img src="" alt="Flare">
+            <div class="equipCount">0</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    
+
+   
+
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js" defer></script>
+    <script src="buyMenu.js" defer></script>
+    <script src="FightPhase.js" defer></script>
+    <script src="lobby.js" defer></script>
+  </body>
+
+</html>
+
